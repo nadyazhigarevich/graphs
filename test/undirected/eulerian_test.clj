@@ -93,3 +93,12 @@
         c (find-eulerian-chain g)]
     (is (r/chain? c))
     (is (= g (r/route->graph c)))))
+
+(defn eulerian-graph-of-order [n]
+  (complete-graph (range (inc (* 2 n)))))
+
+(deftest find-eulerian-cycle-large-graph-test
+  (let [g (eulerian-graph-of-order 65)
+        c (find-eulerian-cycle g)]
+    (is (r/cycle? c))
+    (is (= g (r/route->graph c)))))
