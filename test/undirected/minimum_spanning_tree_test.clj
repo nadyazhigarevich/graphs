@@ -85,3 +85,15 @@
   (let [t (minimum-spanning-tree-kruskal example-graph)]
     (is (spanning-tree? example-graph t))
     (is (= 13 (total-weight t)))))
+
+(defn weighted-graph-of-order [n]
+  (apply weighted-graph (range n)
+         (for [i (range n)
+               j (range (inc i) (min n (+ i 4)))]
+           [i j (inc (mod (* i j) 10))])))
+
+(deftest minimum-spanning-tree-prim-large-graph-test
+  (let [g (weighted-graph-of-order 700)
+        t (minimum-spanning-tree-prim g)]
+    (is (spanning-tree? g t))
+    (is (= 703 (total-weight t)))))

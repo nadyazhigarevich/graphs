@@ -1,13 +1,12 @@
 (ns undirected.matrices
   (:require [undirected.edge :as e]
-            [undirected.graph :as g]
-            [utils :refer [???]]))
+            [undirected.graph :as g]))
 
 (defn adjacency-matrix [graph]
   (let [vertices (sort (g/vertices graph))]
     (for [v1 vertices]
       (for [v2 vertices]
-        (if (???)
+        (if (g/adjacent? graph v1 v2)
           1
           0)))))
 
@@ -16,6 +15,6 @@
         vertices (sort (g/vertices graph))]
     (for [e edges]
       (for [v vertices]
-        (if (???)
+        (if (e/incident? e v)
           1
           0)))))
