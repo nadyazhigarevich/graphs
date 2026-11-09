@@ -58,3 +58,16 @@
                  (set (arcs p)))
               (= (set (arcs (route 1 2 5 4 3 1)))
                  (set (arcs p))))))))
+
+(deftest shortest-hamiltonian-cycle-brute-force-test
+  (let [g (weighted-graph [A B C]
+                          [A B 2] [B C 3] [C A 4]
+                          [B A 1] [C B 2] [A C 3])]
+    (is (= 6 (route-length g (shortest-hamiltonian-cycle-brute-force g)))))
+  (is (= 15 (route-length example-graph (shortest-hamiltonian-cycle-brute-force example-graph)))))
+
+(deftest little-equals-brute-force-test
+  (dotimes [_ 20]
+    (let [g (random-complete-graph 6 20)]
+      (is (= (route-length g (shortest-hamiltonian-cycle-brute-force g))
+             (route-length g (shortest-hamiltonian-cycle-little g)))))))

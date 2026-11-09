@@ -1,24 +1,26 @@
 (ns directed.travelling-salesman.route
   (:require [directed.arc :as a :refer [ends from to]]
             [directed.graph :as g]
-            [directed.route :as r :refer [make-route]]
-            [utils :refer [???]]))
+            [directed.route :as r :refer [make-route]]))
 
 (defn hamiltonian-cycle?
   "Проверяет, что маршрут является гамильтоновым циклом в данном графе"
   [graph route]
-  (???))
+  (and (r/circuit? route)
+       (r/graph-contains-route? graph route)
+       (= (set (r/vertices route)) (g/vertices graph))
+       (= (r/length route) (count (g/vertices graph)))))
 
 (defn closing-arc
   "Возвращает дугу, соединяющую конец и начало маршрута
   (добавление такой дуги к маршруту делает его циклическим)."
   [route]
-  (???))
+  (a/arc (r/end route) (r/start route)))
 
 (defn close-route
   "Замыкает маршрут, делает его циклическим"
   [route]
-  (???))
+  (make-route (conj (r/vertices route) (r/start route))))
 
 (defn connect-routes-by-arc
   "Присоединяет к дуге маршруты из данного набора,

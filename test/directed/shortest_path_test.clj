@@ -132,3 +132,23 @@
 (deftest shortest-path-modified-dijkstra-exit-test
   (let [g (weighted-graph [S A B T] [S T 1] [S A 3] [S B 5] [A T -3])]
     (is (= (route S A T) (shortest-path-modified-dijkstra g S T)))))
+
+(deftest shortest-paths-from-test
+  (let [paths (shortest-paths-from example-graph S)]
+    (is (= #{S A B C D T} (set (keys paths))))
+    (is (= (route S) (paths S)))
+    (is (= (route S A) (paths A)))
+    (is (= (route S B) (paths B)))
+    (is (= (route S C) (paths C)))
+    (is (= 6 (route-length example-graph (paths D))))
+    (is (= 8 (route-length example-graph (paths T))))))
+
+(deftest shortest-paths-from-negative-test
+  (let [paths (shortest-paths-from example-negative-graph S)]
+    (is (= (route S B A) (paths A)))
+    (is (= (route S B A T) (paths T)))))
+
+(deftest shortest-paths-from-unreachable-test
+  (let [g (weighted-graph [A B C D] [A B 3] [B C 1] [D A 2])
+        paths (shortest-paths-from g A)]
+    (is (= {A (route A), B (route A B), C (route A B C)} paths))))
