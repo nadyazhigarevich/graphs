@@ -1,8 +1,7 @@
 (ns directed.networks.capacity
   (:require [directed.arc :refer [arc]]
             [directed.networks.network :refer [arcs make-network]]
-            [directed.networks.flow :refer [flow?]]
-            [utils :refer [???]]))
+            [directed.networks.flow :refer [flow?]]))
 
 (defn make-capacity-network
   "Создаёт сеть с пропускной способностью."
@@ -38,4 +37,4 @@
   "Проверяет, что поток является допустимым."
   [network f]
   {:pre [(flow? network f)]}
-  (???))
+  (every? #(<= 0 (f %) (arc-capacity network %)) (arcs network)))

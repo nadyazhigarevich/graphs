@@ -1,8 +1,7 @@
 (ns directed.travelling-salesman.node
   (:require [directed.travelling-salesman.cost-map :as cm]
             [directed.travelling-salesman.route :as r]
-            [directed.weighted-graph :as wg]
-            [utils :refer [???]]))
+            [directed.weighted-graph :as wg]))
 
 (defn make-node
   "Создаёт узел, соответствующий множеству всех гамильтоновых циклов.
@@ -32,14 +31,14 @@
 (defn all-cycles-node
   "Создаёт узел, соответствующий множеству всех гамильтоновых циклов в данном графе."
   [graph]
-  (make-node (???)
-             (???)
-             (???)))
+  (make-node (wg/weights graph)
+             0
+             #{}))
 
 (defn cycles-without-arc-node
   "Создаёт узел, соответствующий множеству гамильтоновых циклов, не включающих данную дугу."
   [node arc]
-  (make-node (???)
+  (make-node (dissoc (cost-map node) arc)
              (lower-bound node)
              (path-fragments node)))
 
@@ -49,9 +48,9 @@
   (let [updated-cost-map (cm/eliminate-related-arcs (cost-map node) arc)
         [new-path updated-path-fragments] (r/connect-routes-by-arc arc (path-fragments node))
         closing-arc (r/closing-arc new-path)]
-    (make-node (???)
+    (make-node (dissoc updated-cost-map closing-arc)
                (lower-bound node)
-               (???))))
+               updated-path-fragments)))
 
 (defn branch-on-highest-penalty-arc
   "Находит дугу с максимальным штрафом и разветвляет данный узел.
@@ -61,15 +60,15 @@
   Если штраф дуги равен бесконечности, то возвращает только узел,
     соответствующий множеству гамильтоновых циклов, включающих эту дугу."
   [node]
-  (let [arc (???)]
-    (if (< (???) ##Inf)
-      [(???) (???)]
-      [(???)])))
+  (let [arc (cm/highest-penalty-arc (cost-map node))]
+    (if (< (cm/arc-penalty (cost-map node) arc) ##Inf)
+      [(cycles-without-arc-node node arc) (cycles-with-arc-node node arc)]
+      [(cycles-with-arc-node node arc)])))
 
 (defn leaf?
   "Проверяет, что данный узел не требуется ветвить."
   [node]
-  (???))
+  (= 2 (count (cost-map node))))
 
 (defn get-cycle
   "Возвращает гамильтонов цикл, соответствующий данному узлу."
@@ -79,4 +78,4 @@
         arc (first arcs)
         [path _] (r/connect-routes-by-arc arc (path-fragments node))]
     (assert (= (second arcs) (r/closing-arc path)))
-    (???)))
+    (r/close-route path)))

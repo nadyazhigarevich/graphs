@@ -3,7 +3,7 @@
             [directed.arc :refer [arc make-arc]]
             [directed.networks.capacity :refer [arc-capacity feasible-flow?]]
             [directed.networks.network :as n]
-            [utils :refer [all-distinct? consecutive-pairs ???]]))
+            [utils :refer [all-distinct? consecutive-pairs]]))
 
 (defn- error [message]
   (throw (Exception. ^String message)))
@@ -73,21 +73,29 @@
 (defn elementary-chain?
   "Проверяет, что цепь является элементарной цепью в сети."
   [network chain]
-  (???))
+  (and (= (start chain) (n/source network))
+       (= (end chain) (n/target network))
+       (set/subset? (set (vertices chain)) (n/vertices network))
+       (set/subset? (arcs chain) (n/arcs network))))
 
 (defn elementary-chain-flow
   "Создаёт элементарный поток вдоль элементарной цепи."
   [value chain]
-  (fn [a] (???)))
+  (fn [a] (cond (forward-arc? chain a) value
+                (backward-arc? chain a) (- value)
+                :else 0)))
 
 (defn augmenting?
   "Проверяет, что элементарная цепь является увеличивающей для потока."
   [network chain flow]
-  (???))
+  (and (elementary-chain? network chain)
+       (every? #(< (flow %) (arc-capacity network %)) (forward-arcs chain))
+       (every? #(pos? (flow %)) (backward-arcs chain))))
 
 (defn augmenting-value
   "Возвращает наибольшее возможное значение увеличения мощности потока
   вдоль элементарной цепи."
   [network chain flow]
   {:pre [(feasible-flow? network flow)]}
-  (apply min (???)))
+  (apply min (concat (map #(- (arc-capacity network %) (flow %)) (forward-arcs chain))
+                     (map flow (backward-arcs chain)))))

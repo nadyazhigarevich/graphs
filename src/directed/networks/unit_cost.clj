@@ -2,8 +2,7 @@
   (:require [directed.arc :refer [arc reverse-arc]]
             [directed.networks.capacity :refer [arc-capacity make-capacity-network]]
             [directed.networks.network :as n :refer [arcs make-network]]
-            [directed.route :as r]
-            [utils :refer [???]]))
+            [directed.route :as r]))
 
 (defn make-unit-cost-network
   "Создаёт сеть с удельной стоимостью."
@@ -42,12 +41,12 @@
 (defn flow-cost
   "Возвращает стоимость потока."
   [network flow]
-  (???))
+  (reduce + (map #(* (flow %) (arc-unit-cost network %)) (arcs network))))
 
 (defn route-unit-cost
   "Возвращает удельную стоимость маршрута."
   [network route]
-  (???))
+  (reduce + (map (unit-cost network) (r/arcs route))))
 
 (defn residual-network
   "Возвращает граф модифицированных стоимостей."
@@ -59,19 +58,19 @@
                                 c (arc-capacity network arc)
                                 d (arc-unit-cost network arc)]
                             (cond
-                              (???)
-                              [[arc {:capacity  (???)
-                                     :unit-cost (???)}]]
+                              (zero? arc-flow)
+                              [[arc {:capacity  c
+                                     :unit-cost d}]]
 
-                              (???)
-                              [[(reverse-arc arc) {:capacity  (???)
-                                                   :unit-cost (???)}]]
+                              (= arc-flow c)
+                              [[(reverse-arc arc) {:capacity  c
+                                                   :unit-cost (- d)}]]
 
-                              (???)
-                              [[arc {:capacity  (???)
-                                     :unit-cost (???)}]
-                               [(reverse-arc arc) {:capacity  (???)
-                                                   :unit-cost (???)}]])))
+                              (< 0 arc-flow c)
+                              [[arc {:capacity  (- c arc-flow)
+                                     :unit-cost d}]
+                               [(reverse-arc arc) {:capacity  arc-flow
+                                                   :unit-cost (- d)}]])))
                         (n/arcs network)))
         capacity (update-vals arc-map :capacity)
         unit-cost (update-vals arc-map :unit-cost)
