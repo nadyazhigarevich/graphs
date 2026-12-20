@@ -19,6 +19,9 @@
     (is (= D (other-end a C)) "Конец дуги")
     (is (thrown? AssertionError (other-end a E)))))
 
+(deftest reverse-arc-test
+  (is (= (arc D C) (reverse-arc (arc C D))) "Обратная дуга"))
+
 (deftest arc-fn-test
   (let [f (arc-fn [A B 10] [C D -15])]
     (is (= 10 (f (arc A B))) "Дуга (A, B)")

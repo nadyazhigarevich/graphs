@@ -27,6 +27,9 @@
         (= vertex (to arc)) (from arc)
         :else (assert false "Вершина не является ни началом ни концом дуги")))
 
+(defn reverse-arc [arc]
+  (make-arc (reverse (ends arc))))
+
 (defn arc-fn
   "Создаёт функцию, которая принимает заданные значения на данных дугах,
   а в остальных случаях возвращает 0.
