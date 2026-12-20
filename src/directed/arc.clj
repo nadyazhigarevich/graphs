@@ -20,6 +20,13 @@
 (defn ends [arc]
   [(start arc) (end arc)])
 
+(defn other-end
+  "Возвращает другую вершину дуги."
+  [arc vertex]
+  (cond (= vertex (from arc)) (to arc)
+        (= vertex (to arc)) (from arc)
+        :else (assert false "Вершина не является ни началом ни концом дуги")))
+
 (defn arc-fn
   "Создаёт функцию, которая принимает заданные значения на данных дугах,
   а в остальных случаях возвращает 0.

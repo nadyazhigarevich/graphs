@@ -13,6 +13,12 @@
 (deftest make-arc-test
   (is (= (arc C D) (make-arc [C D]))))
 
+(deftest other-end-test
+  (let [a (arc C D)]
+    (is (= C (other-end a D)) "Начало дуги")
+    (is (= D (other-end a C)) "Конец дуги")
+    (is (thrown? AssertionError (other-end a E)))))
+
 (deftest arc-fn-test
   (let [f (arc-fn [A B 10] [C D -15])]
     (is (= 10 (f (arc A B))) "Дуга (A, B)")
