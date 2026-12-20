@@ -23,10 +23,11 @@
   (first (vertices route)))
 
 (defn end [route]
-  (last (vertices route)))
+  (peek (vertices route)))
 
 (defn route->graph [route]
-  (g/make-graph (distinct (vertices route)) (distinct (arcs route))))
+  (g/make-graph (distinct (vertices route))
+                (distinct (arcs route))))
 
 (defn graph-contains-route? [graph route]
   (g/subgraph? (route->graph route) graph))
@@ -46,7 +47,7 @@
   (= (start route) (end route)))
 
 (defn cycle? [route]
-  (and (chain? route) (cyclic? route)))
+  (and (cyclic? route) (chain? route)))
 
 (defn circuit? [route]
   (and (cyclic? route) (path? route)))

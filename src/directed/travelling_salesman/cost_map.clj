@@ -25,7 +25,7 @@
 (defn zero-cost-arcs
   "Возвращает набор дуг, соответствующих нулевым элементам в матрице стоимости."
   [cost-map]
-  (set (keep (fn [[arc cost]] (when (zero? cost) arc)) cost-map)))
+  (keys (filter (fn [[_ cost]] (zero? cost)) cost-map)))
 
 (defn arc-penalty
   "Вычисляет штраф для данной дуги."
@@ -48,5 +48,5 @@
   и дуги, у которых конец совпадает с концом данной дуги."
   [cost-map arc]
   (into {} (remove (fn [[a _]] (or (= (from a) (from arc))
-                                  (= (to a) (to arc))))
+                                   (= (to a) (to arc))))
                    cost-map)))

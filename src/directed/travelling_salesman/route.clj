@@ -6,9 +6,10 @@
 (defn hamiltonian-cycle?
   "Проверяет, что маршрут является гамильтоновым циклом в данном графе"
   [graph route]
-  (and (r/graph-contains-route? graph route)
-       (r/circuit? route)
-       (= (set (r/vertices route)) (g/vertices graph))))
+  (and (r/circuit? route)
+       (r/graph-contains-route? graph route)
+       (= (set (r/vertices route)) (g/vertices graph))
+       (= (r/length route) (count (g/vertices graph)))))
 
 (defn closing-arc
   "Возвращает дугу, соединяющую конец и начало маршрута

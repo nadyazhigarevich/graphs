@@ -123,3 +123,15 @@
     (is (= 7 (route-width g (paths [1 3]))))
     (is (= (route 2 3 1) (paths [2 1])))
     (is (= 6 (route-width g (paths [2 1]))))))
+
+(deftest find-negative-circuit-test
+  (testing "Контура отрицательной длины нет"
+    (let [g (weighted-graph [A B C] [A B 1] [B C 2] [C A 3])]
+      (is (nil? (find-negative-circuit g)))
+      (is (= "" (with-out-str (all-shortest-paths-floyd g))))))
+  (testing "Контур отрицательной длины есть"
+    (let [g (weighted-graph [A B C D] [A B 1] [B C -4] [C A 2] [C D 1])
+          circuit (find-negative-circuit g)]
+      (is (contains? #{(route A B C A) (route B C A B) (route C A B C)} circuit))
+      (is (= -1 (route-length g circuit)))
+      (is (re-find #"negative circuit" (with-out-str (all-shortest-paths-floyd g)))))))

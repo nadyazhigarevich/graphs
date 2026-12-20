@@ -32,7 +32,7 @@
 
 (defn neighbours [graph vertex]
   {:pre [(contains-vertex? graph vertex)]}
-  (set (map end (filter (fn [a] (= (start a) vertex)) (arcs graph)))))
+  (set (map end (filter #(= vertex (start %)) (arcs graph)))))
 
 (defn subgraph? [g1 g2]
   (and (set/subset? (vertices g1) (vertices g2))
